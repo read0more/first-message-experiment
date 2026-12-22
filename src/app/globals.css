@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "driver.js/dist/driver.css";
+
+/*
+ * 서비스 화면은 옛 우체국의 두 색 벽(위는 크림, 아래는 민트)과 우체통 빨강을 쓴다.
+ * 관찰 도구는 흰 서식처럼 차분하게 두어 서비스 화면과 구분한다.
+ */
+@theme {
+  --font-sans: var(--font-plex-kr), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-letter: var(--font-batang), "AppleMyungjo", serif;
+
+  --color-ink: #1b2a27;
+  --color-sub: #52625d;
+  --color-line: #d2dad6;
+  --color-paper: #ffffff;
+  --color-desk: #eceff0;
+
+  --color-wall: #f5f6ec;
+  --color-mint: #bfdccd;
+  --color-mint-deep: #2f6b5a;
+  --color-post: #cf3527;
+  --color-post-deep: #a62a1d;
+
+  --color-a: #2a78d6;
+  --color-b: #c2338a;
+
+  --color-good: #17724a;
+  --color-warn: #8a5800;
+  --color-bad: #b92b1f;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-desk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+button,
+summary,
+label:has(input) {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+dialog::backdrop {
+  background: rgb(16 26 24 / 0.62);
+}
+
+@utility wall {
+  background: linear-gradient(
+    var(--color-wall) 0 58%,
+    var(--color-mint-deep) 58% calc(58% + 2px),
+    var(--color-wall) calc(58% + 2px) calc(58% + 6px),
+    var(--color-mint) calc(58% + 6px)
+  );
+}
+
+/* 우표 테두리의 톱니 */
+@utility stamp {
+  padding: 5px;
+  background: #fff;
+  mask:
+    radial-gradient(circle 2.5px, #0000 96%, #000) -4px -4px / 8px 8px round,
+    linear-gradient(#000 0 0) content-box;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@utility rise {
+  animation: rise 0.22s ease-out;
+}
+
+/* 가이드 투어 */
+.driver-popover.tour-popover {
+  --driver-popover-font-family: var(--font-sans);
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 18px 18px 14px;
+  border-radius: 12px;
+  color: var(--color-ink);
+  word-break: keep-all;
+}
+.tour-popover .driver-popover-title {
+  font-size: 17px;
+  line-height: 1.4;
+  padding-right: 64px;
+}
+.tour-popover .driver-popover-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-sub);
+}
+.tour-popover .driver-popover-instruction {
+  --driver-instruction-background: #fdeeec;
+  --driver-instruction-color: var(--color-ink);
+  --driver-instruction-indicator-color: var(--color-post);
+  --driver-instruction-radius: 8px;
+}
+.tour-popover .driver-popover-close-btn {
+  top: 14px;
+  right: 14px;
+  width: auto;
+  height: 28px;
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--color-sub);
+}
+.tour-popover .driver-popover-progress-text {
+  color: var(--color-sub);
+  font-variant-numeric: tabular-nums;
+}
+.tour-popover .driver-popover-footer-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border-color: var(--color-line);
+  font-size: 14px;
+  font-weight: 500;
+}
+.tour-popover .driver-popover-next-btn {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+.tour-popover .driver-popover-next-btn:hover,
+.tour-popover .driver-popover-next-btn:focus-visible {
+  background: #33453f;
+  color: #fff;
+}
+.tour-popover button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
