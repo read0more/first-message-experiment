@@ -41,7 +41,7 @@ export function App() {
             type="button"
             aria-pressed={view === key}
             onClick={() => useStore.setState({ view: key })}
-            className={`min-h-11 rounded-lg text-sm font-medium ${view === key ? "bg-paper text-ink" : "text-white/80"}`}
+            className={`min-h-11 rounded-lg text-sm font-medium focus-visible:outline-white ${view === key ? "bg-paper text-ink" : "text-white/80"}`}
           >
             {label}
           </button>
@@ -86,7 +86,7 @@ function Header() {
           type="button"
           disabled={!ready}
           onClick={() => startTour()}
-          className="min-h-9 rounded-lg bg-white px-3 text-sm font-medium text-ink hover:bg-mint"
+          className="min-h-9 rounded-lg bg-white px-3 text-sm font-medium text-ink hover:bg-mint focus-visible:outline-white"
         >
           가이드 보기
         </button>
@@ -143,7 +143,7 @@ function Tools() {
       </nav>
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto p-3 lg:p-4">
         {tab === "lab" && (
-          <div className="grid gap-3 xl:h-full xl:grid-rows-[auto_auto_minmax(420px,1fr)]">
+          <div className="grid gap-3 xl:h-full xl:grid-rows-[auto_auto_minmax(280px,1fr)]">
             <Hypothesis />
             <UserCard />
             <div className="grid min-h-0 gap-3 xl:grid-cols-[minmax(300px,360px)_1fr]">

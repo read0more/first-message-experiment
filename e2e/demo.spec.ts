@@ -159,12 +159,16 @@ test("시나리오마다 맞는 판정이 나오고, 표본이 적으면 승자�
   await expect(verdict).toHaveAttribute("data-verdict", "underpowered");
 });
 
-test("가로로 넘치지 않고 접근성 검사에 걸리지 않는다", async ({ page }) => {
+test("화면 밖으로 넘치지 않고 접근성 검사에 걸리지 않는다", async ({ page }) => {
   await explore(page);
   const check = async () => {
     await page.waitForTimeout(300); // 나타나는 애니메이션이 끝난 뒤 명암비를 잰다
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    // 앱 틀은 화면 높이에 고정이라 문서 자체가 스크롤되면 상단 바가 잘린다.
+    const overflow = await page.evaluate(() => {
+      const { scrollWidth, scrollHeight } = document.documentElement;
+      return [scrollWidth - innerWidth, scrollHeight - innerHeight];
+    });
+    expect(overflow.map((px) => Math.max(px, 0))).toEqual([0, 0]);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 160)}`)).toEqual([]);
   };

@@ -60,7 +60,7 @@ export function Composer({ rendered }: { rendered: Variant }) {
           event.preventDefault();
           sendDraft();
         }}
-        className="flex items-end gap-2 rounded-2xl border border-mint-deep/40 bg-white p-1.5 pl-4 focus-within:border-mint-deep"
+        className="flex items-end gap-2 rounded-2xl border border-mint-deep/40 bg-white p-1.5 pl-4 focus-within:border-mint-deep has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-mint-deep"
       >
         <textarea
           ref={inputRef}

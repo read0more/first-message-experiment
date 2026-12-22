@@ -42,9 +42,12 @@ body {
   overflow-wrap: anywhere;
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
+/* 레이어 밖에 두면 outline-none, outline-white 같은 유틸리티 클래스를 덮어쓴다. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
 }
 
 button,

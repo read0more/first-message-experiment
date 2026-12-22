@@ -52,7 +52,7 @@ export function EventLog() {
         tabIndex={0}
         role="log"
         aria-label={view === "events" ? "이벤트 목록" : "처리 기록 목록"}
-        className="max-h-[44dvh] min-h-60 flex-1 overflow-y-auto px-2 py-2 xl:max-h-none"
+        className="max-h-[44dvh] min-h-60 flex-1 overflow-y-auto px-2 py-2 xl:max-h-none xl:min-h-0"
       >
         {length === 0 && <p className="px-2 py-6 text-sm text-sub">아직 기록이 없습니다.</p>}
         {view === "events" ? (
