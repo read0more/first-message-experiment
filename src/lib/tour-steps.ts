@@ -48,10 +48,16 @@ async function ensurePreview(variant: Variant, usable: (user: User) => boolean) 
   configure(DEFAULT_CONFIG);
   if (user?.forced !== variant || !usable(user)) await forceVariant(variant);
   else if (flagWasChanged) await reenterRoom();
+  // 실제 네트워크 문제로 플래그를 못 받아 다른 화면이 나왔다면 한 번만 다시 시도한다.
+  if (!tourEnded() && useStore.getState().room.decision?.rendered !== variant) await reenterRoom();
 }
 
 /** 기다리는 사이 투어가 끝났으면 남은 동작을 실제 사용자에게 실행하지 않는다. */
 const tourEnded = () => useStore.getState().tour === null;
+
+/** 플래그를 끄고 다시 들어와 기본 화면을 보고 있는가. 응답까지 실패했더라도 화면은 같다. */
+const seesFlagOff = ({ room }: State) =>
+  room.flag?.flagEnabled === false && room.decision?.rendered === "control";
 
 const nothingSent = (user: User) => sentCount(user) === 0;
 
@@ -167,7 +173,7 @@ export const TOUR_STEPS: TourStep[] = [
     body: "배포하지 않고 기본 화면으로 돌아가는 스위치입니다. 쓰는 중인 화면은 그대로 두고 다음에 들어올 때 적용합니다.",
     action: "플래그를 끄고 다시 들어가서 적용을 눌러 보세요.",
     prepare: () => ensurePreview("treatment", () => true),
-    done: (s) => s.room.decision?.reason === "off",
+    done: seesFlagOff,
     perform: () => {
       configure({ flagEnabled: false });
       return reenterRoom();
@@ -180,7 +186,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: "기본 입력창으로 돌아왔습니다",
     body: "이 사용자는 여전히 B 그룹이지만 화면은 A안입니다. 채팅은 그대로 쓸 수 있습니다. 플래그 응답이 늦거나 실패해도 같은 화면으로 돌아옵니다.",
     prepare: async () => {
-      if (useStore.getState().room.decision?.reason === "off") return;
+      if (seesFlagOff(useStore.getState())) return;
       await ensurePreview("treatment", () => true);
       if (tourEnded()) return;
       configure({ flagEnabled: false });

@@ -115,6 +115,29 @@ test("아무것도 직접 하지 않아도 버튼만으로 끝까지 갈 수 있
   await onStep(page, "1 / 8", "무엇을 확인하는 실험인가요?");
 });
 
+test("플래그 요청이 실제로 실패해도 가이드는 끝까지 진행된다", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/flags.json", (route) => route.fulfill({ status: 429 }));
+  await page.goto("/");
+  await page.getByRole("button", { name: "90초 가이드 시작" }).click();
+  for (const [title, label] of [
+    ["무엇을 확인하는 실험인가요?", "다음"],
+    ["사용자 ID가 그룹을 정합니다", "다음"],
+    ["A안: 직접 첫 문장 쓰기", "대신 해주기"],
+    ["이제 B안을 볼 차례입니다", "대신 해주기"],
+    ["B안: 추천 메시지로 시작하기", "대신 해주기"],
+    ["아직 전송하지 않았습니다", "대신 해주기"],
+    ["방금 한 행동이 이렇게 기록됐습니다", "다음"],
+    ["문제가 생기면 플래그로 끕니다", "대신 해주기"],
+    ["기본 입력창으로 돌아왔습니다", "다음"],
+    ["전환율이 올라도 바로 출시하지 않습니다", "다음"],
+  ]) {
+    await expect(popover(page).getByText(title)).toBeVisible();
+    await button(page, label).click();
+  }
+  await expect(popover(page).getByText("8 / 8")).toBeVisible();
+});
+
 test("ESC로 끝내면 투어 전 대화와 설정으로 돌아간다", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "직접 둘러보기" }).click();

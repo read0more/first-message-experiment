@@ -176,3 +176,14 @@ test("가로로 넘치지 않고 접근성 검사에 걸리지 않는다", async
     await check();
   }
 });
+
+test("첫 화면에서 쓰지 않는 글꼴 조각까지 받지 않는다", async ({ page }) => {
+  let fonts = 0;
+  page.on("request", (request) => {
+    if (request.resourceType() === "font") fonts++;
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  // 미리 받기가 켜지면 200개를 넘는다.
+  expect(fonts).toBeGreaterThan(0);
+  expect(fonts).toBeLessThan(60);
+});

@@ -2,10 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Gowun_Batang, IBM_Plex_Mono, IBM_Plex_Sans_KR } from "next/font/google";
 import "./globals.css";
 
+// 한글 글꼴은 굵기마다 90여 개로 나뉘어 있다. 굵기가 여럿이면 next/font가 쓰지 않는 조각까지
+// 모두 미리 받게 하므로, 미리 받기를 끄고 화면에 나온 글자의 조각만 받는다.
 const plexKr = IBM_Plex_Sans_KR({
   weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-plex-kr",
+  preload: false,
 });
 const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
