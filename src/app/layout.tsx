@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "추천 메시지가 첫 대화를 시작하는 데 도움이 되는지 확인하는 가상 실험입니다. 그룹 배정, 노출 계측, 피처 플래그, 결과 분석을 직접 조작해 볼 수 있는 개인 프로젝트입니다.",
 };
 
-export const viewport: Viewport = { themeColor: "#1b2a27" };
+export const viewport: Viewport = { themeColor: "#161a3a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

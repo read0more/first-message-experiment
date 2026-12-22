@@ -60,7 +60,7 @@ export function Composer({ rendered }: { rendered: Variant }) {
           event.preventDefault();
           sendDraft();
         }}
-        className="flex items-end gap-2 rounded-2xl border border-mint-deep/40 bg-white p-1.5 pl-4 focus-within:border-mint-deep has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-mint-deep"
+        className="flex items-end gap-2 rounded-2xl border border-ink/25 bg-white p-1.5 pl-4 focus-within:border-ink has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-ink"
       >
         <textarea
           ref={inputRef}
@@ -81,7 +81,7 @@ export function Composer({ rendered }: { rendered: Variant }) {
         <button
           type="submit"
           disabled={!draft.trim() || sending}
-          className="h-11 shrink-0 rounded-xl bg-post px-4 text-[15px] font-medium text-white transition-colors hover:bg-post-deep disabled:bg-[#dfe5e1] disabled:text-sub"
+          className="h-11 shrink-0 rounded-xl bg-post px-4 text-[15px] font-medium text-white transition-colors hover:bg-post-deep disabled:bg-[#e4e5ec] disabled:text-sub"
         >
           전송
         </button>

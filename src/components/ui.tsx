@@ -40,7 +40,7 @@ export function Switch({
       </span>
       <span
         aria-hidden
-        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? "bg-ink" : "bg-[#8b9893]"}`}
+        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? "bg-ink" : "bg-[#878a9c]"}`}
       >
         <span
           className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white transition-transform ${checked ? "translate-x-5" : ""}`}

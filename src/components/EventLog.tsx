@@ -42,7 +42,7 @@ export function EventLog() {
           </button>
         ))}
       </div>
-      <p className="px-4 pt-3 text-[13px] text-sub">
+      <p className="border-b border-line/60 px-4 py-2.5 text-[13px] text-sub">
         {view === "events"
           ? "수집된 이벤트입니다. 누르면 기록된 이유와 전체 내용을 볼 수 있습니다."
           : "중복 차단, 노출 제외, 플래그 대체처럼 이벤트로 남지 않은 처리의 이유입니다."}

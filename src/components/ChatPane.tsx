@@ -41,7 +41,7 @@ export function ChatPane() {
 
 function RoomHeader({ canLeave }: { canLeave: boolean }) {
   return (
-    <header className="flex items-center gap-3 border-b border-mint-deep/25 bg-wall px-4 py-3">
+    <header className="flex items-center gap-3 border-b border-ink/15 bg-wall px-4 py-3">
       <Portrait className="h-14 w-12" />
       <div className="min-w-0 flex-1">
         <h2 className="font-letter text-xl leading-tight">{CHARACTER.name}</h2>
@@ -51,7 +51,7 @@ function RoomHeader({ canLeave }: { canLeave: boolean }) {
         type="button"
         onClick={leaveRoom}
         disabled={!canLeave}
-        className="min-h-10 rounded-lg px-3 text-sm text-sub hover:bg-mint/50 hover:text-ink"
+        className="min-h-10 rounded-lg px-3 text-sm text-sub hover:bg-butter/60 hover:text-ink"
       >
         나가기
       </button>
@@ -96,7 +96,7 @@ function Messages() {
 function Bubble({ message }: { message: Message }) {
   if (message.from === "character") {
     return (
-      <li className="rise max-w-[82%] self-start rounded-2xl rounded-bl-md bg-white px-4 py-2.5 text-[15px] leading-relaxed shadow-[0_1px_0_rgb(47_107_90/0.18)]">
+      <li className="rise max-w-[82%] self-start rounded-2xl rounded-bl-md bg-white px-4 py-2.5 text-[15px] leading-relaxed shadow-[0_1px_0_rgb(22_26_58/0.16)]">
         {message.text}
       </li>
     );
@@ -104,7 +104,7 @@ function Bubble({ message }: { message: Message }) {
   return (
     <li className="rise flex max-w-[82%] flex-col items-end gap-1 self-end">
       <p
-        className={`rounded-2xl rounded-br-md bg-mint-deep px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-white transition-opacity ${message.status === "sending" ? "opacity-60" : ""}`}
+        className={`rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-white transition-opacity ${message.status === "sending" ? "opacity-60" : ""}`}
       >
         {message.text}
       </p>

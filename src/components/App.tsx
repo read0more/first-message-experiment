@@ -86,7 +86,7 @@ function Header() {
           type="button"
           disabled={!ready}
           onClick={() => startTour()}
-          className="min-h-9 rounded-lg bg-white px-3 text-sm font-medium text-ink hover:bg-mint focus-visible:outline-white"
+          className="min-h-9 rounded-lg bg-white px-3 text-sm font-medium text-ink hover:bg-butter focus-visible:outline-white"
         >
           가이드 보기
         </button>
@@ -227,12 +227,12 @@ function Intro() {
 
 function Preview({ label, chips = false }: { label: string; chips?: boolean }) {
   return (
-    <div className="flex h-32 flex-col justify-end rounded-xl bg-mint p-3">
+    <div className="flex h-32 flex-col justify-end rounded-xl bg-butter p-3">
       <span className="mb-auto font-medium text-ink">{label}</span>
       {chips && (
         <span className="mb-1.5 flex gap-1">
-          <span className="rounded-full border border-mint-deep/40 bg-wall px-2 py-0.5 text-ink">왜 새벽에만?</span>
-          <span className="hidden rounded-full border border-mint-deep/40 bg-wall px-2 py-0.5 text-ink sm:inline">
+          <span className="rounded-full border border-ink/25 bg-wall px-2 py-0.5 text-ink">왜 새벽에만?</span>
+          <span className="hidden rounded-full border border-ink/25 bg-wall px-2 py-0.5 text-ink sm:inline">
             편지가 있어요
           </span>
         </span>

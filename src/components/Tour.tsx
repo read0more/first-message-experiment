@@ -61,7 +61,7 @@ export function Tour({ repositoryUrl }: { repositoryUrl: string }) {
       driverRef.current ??= driver({
         animate: !prefersReducedMotion(),
         smoothScroll: !prefersReducedMotion(),
-        overlayColor: "#101a18",
+        overlayColor: "#0c0e20",
         overlayOpacity: 0.62,
         stagePadding: 6,
         stageRadius: 14,
@@ -137,7 +137,7 @@ export function Tour({ repositoryUrl }: { repositoryUrl: string }) {
           <div className="mt-6 flex flex-col gap-2">
             <button
               type="button"
-              className="min-h-12 rounded-xl bg-ink px-4 font-medium text-white hover:bg-[#33453f]"
+              className="min-h-12 rounded-xl bg-ink px-4 font-medium text-white hover:bg-[#2b3160]"
               onClick={() => endTour()}
             >
               자유롭게 체험하기

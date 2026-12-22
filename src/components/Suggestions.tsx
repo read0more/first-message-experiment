@@ -16,7 +16,7 @@ export function Suggestions({ ref, onSelected }: { ref: Ref<HTMLDivElement>; onS
               selectSuggestion(suggestion.id);
               onSelected();
             }}
-            className="min-h-10 rounded-full border border-mint-deep/40 bg-wall px-3.5 text-left text-sm transition-colors hover:border-mint-deep hover:bg-white"
+            className="min-h-10 rounded-full border border-ink/25 bg-wall px-3.5 text-left text-sm transition-colors hover:border-ink hover:bg-white"
           >
             {suggestion.text}
           </button>

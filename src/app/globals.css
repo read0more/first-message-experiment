@@ -2,32 +2,32 @@
 @import "driver.js/dist/driver.css";
 
 /*
- * 서비스 화면은 옛 우체국의 두 색 벽(위는 크림, 아래는 민트)과 우체통 빨강을 쓴다.
- * 관찰 도구는 흰 서식처럼 차분하게 두어 서비스 화면과 구분한다.
+ * 색은 항공우편 봉투에서 가져왔다. 글자와 틀은 남색 잉크, 누르는 곳은 체리 빨강이다.
+ * 서비스 화면은 창구 전등 같은 버터색 벽을 쓰고,
+ * 관찰 도구는 흰 서식처럼 무채색으로 두어 서비스 화면과 구분한다.
  */
 @theme {
   --font-sans: var(--font-plex-kr), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --font-letter: var(--font-batang), "AppleMyungjo", serif;
 
-  --color-ink: #1b2a27;
-  --color-sub: #52625d;
-  --color-line: #d2dad6;
+  --color-ink: #161a3a;
+  --color-sub: #585b6e;
+  --color-line: #d7d8e0;
   --color-paper: #ffffff;
-  --color-desk: #eceff0;
+  --color-desk: #f0f0f3;
 
-  --color-wall: #f5f6ec;
-  --color-mint: #bfdccd;
-  --color-mint-deep: #2f6b5a;
-  --color-post: #cf3527;
-  --color-post-deep: #a62a1d;
+  --color-wall: #fffbeb;
+  --color-butter: #f9e59a;
+  --color-post: #d92534;
+  --color-post-deep: #b51c29;
 
   --color-a: #2a78d6;
   --color-b: #c2338a;
 
-  --color-good: #17724a;
+  --color-good: #1a7230;
   --color-warn: #8a5800;
-  --color-bad: #b92b1f;
+  --color-bad: #b81d2b;
 }
 
 :root {
@@ -60,15 +60,15 @@ button:disabled {
 }
 
 dialog::backdrop {
-  background: rgb(16 26 24 / 0.62);
+  background: rgb(12 14 32 / 0.62);
 }
 
 @utility wall {
   background: linear-gradient(
     var(--color-wall) 0 58%,
-    var(--color-mint-deep) 58% calc(58% + 2px),
+    var(--color-ink) 58% calc(58% + 2px),
     var(--color-wall) calc(58% + 2px) calc(58% + 6px),
-    var(--color-mint) calc(58% + 6px)
+    var(--color-butter) calc(58% + 6px)
   );
 }
 
@@ -111,7 +111,7 @@ dialog::backdrop {
   color: var(--color-sub);
 }
 .tour-popover .driver-popover-instruction {
-  --driver-instruction-background: #fdeeec;
+  --driver-instruction-background: #fdf2c4;
   --driver-instruction-color: var(--color-ink);
   --driver-instruction-indicator-color: var(--color-post);
   --driver-instruction-radius: 8px;
@@ -143,7 +143,7 @@ dialog::backdrop {
 }
 .tour-popover .driver-popover-next-btn:hover,
 .tour-popover .driver-popover-next-btn:focus-visible {
-  background: #33453f;
+  background: #2b3160;
   color: #fff;
 }
 .tour-popover button:focus-visible {
