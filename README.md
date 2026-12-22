@@ -198,7 +198,7 @@ variant = bucket < (100 - B비율) * 100 ? "control" : "treatment"
 
 - **단위 (Vitest).** 배정 일관성과 비율, GrowthBook SDK 대조, 플래그 지연과 실패, 이벤트 중복, 데이터 분리, 투어 복원을 확인합니다. 통계 함수는 Newcombe(1998)의 예제 값 등 알려진 값과 비교합니다.
 - **컴포넌트 (React Testing Library).** Strict Mode에서 이벤트가 한 번만 남는지, B안의 노출 대상이 추천 메시지인지 확인합니다.
-- **브라우저 (Playwright).** 빌드한 정적 파일을 데스크톱 Chrome, 모바일 크기 Chrome, WebKit(Safari 엔진)에서 실행합니다. 새로고침, 늦은 플래그, flicker, 투어 전체 흐름, 가로 넘침, axe 접근성 검사를 포함합니다.
+- **브라우저 (Playwright).** 빌드한 정적 파일을 데스크톱 Chrome, 모바일 크기 Chrome, WebKit(Safari 엔진)에서 실행합니다. 새로고침, 늦은 플래그, flicker, 투어 전체 흐름, 화면 넘침(가로와 세로), axe 접근성 검사를 포함합니다.
 
 ## 실험이 끝나면 지울 것
 

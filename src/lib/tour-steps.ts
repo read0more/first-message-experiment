@@ -198,6 +198,8 @@ export const TOUR_STEPS: TourStep[] = [
     target: "results",
     view: "tools",
     tab: "results",
+    // 화면보다 긴 카드를 가운데로 맞추면 판정 제목이 위에서 잘린다. 이미 다 보이면 움직이지 않는다.
+    block: "nearest",
     title: "전환율이 올라도 바로 출시하지 않습니다",
     body: "가상 데이터입니다. B안의 전환율은 올랐지만 로딩 시간이 허용 범위를 넘었습니다. 핵심 지표만 봤다면 놓쳤을 문제입니다.",
     prepare: () => useStore.setState({ simulation: { scenario: "slow", size: 10_000, seed: 1 } }),
